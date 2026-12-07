@@ -129,3 +129,32 @@ document.querySelectorAll("input[data-suggest]").forEach((input) => {
   });
   input.addEventListener("blur", () => setTimeout(close, 120));
 });
+
+// Opening soon: customer booking and sign-up are not open to the public yet.
+// Sign in, driver applications and the contact form keep working.
+// Set OPEN_FOR_CUSTOMERS to true on launch day.
+const OPEN_FOR_CUSTOMERS = false;
+if (!OPEN_FOR_CUSTOMERS) {
+  const soon = document.createElement("div");
+  soon.className = "soon-backdrop";
+  soon.hidden = true;
+  soon.innerHTML = '<div class="soon-card" role="dialog" aria-modal="true" aria-labelledby="soon-title">'
+    + '<h3 id="soon-title">Opening soon</h3>'
+    + '<p>We\'re putting the finishing touches on Operix. Booking and customer accounts will be live and available to customers very soon.</p>'
+    + '<p>Want to know the day we open? Send us a message and we\'ll let you know.</p>'
+    + '<div class="soon-actions"><a class="btn btn-gold" href="#contact" data-soon-close>Contact us</a><button type="button" class="btn btn-navy" data-soon-close>OK</button></div>'
+    + '</div>';
+  document.body.appendChild(soon);
+  const show = (e) => { e.preventDefault(); soon.hidden = false; soon.querySelector("button").focus(); };
+  soon.addEventListener("click", (e) => { if (e.target === soon || e.target.closest("[data-soon-close]")) soon.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") soon.hidden = true; });
+  document.querySelectorAll('a[href*="/app/index.html?start="]').forEach((a) => {
+    if (/start=(book|signup|business)/.test(a.getAttribute("href"))) a.addEventListener("click", show);
+  });
+  const quote = document.getElementById("quote");
+  if (quote) {
+    quote.addEventListener("submit", show);
+    const note = quote.querySelector(".quote-note");
+    if (note) note.innerHTML = "<strong>Opening soon.</strong> Booking will be available to customers very soon.";
+  }
+}
