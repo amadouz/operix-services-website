@@ -140,7 +140,7 @@ if (!OPEN_FOR_CUSTOMERS) {
   soon.hidden = true;
   soon.innerHTML = '<div class="soon-card" role="dialog" aria-modal="true" aria-labelledby="soon-title">'
     + '<h3 id="soon-title">Opening soon</h3>'
-    + '<p>We\'re putting the finishing touches on Operix. Booking and customer accounts will be live and available to customers very soon.</p>'
+    + '<p>We\'re putting the finishing touches on Curbjet. Booking and customer accounts will be live and available to customers very soon.</p>'
     + '<p>Want to know the day we open? Send us a message and we\'ll let you know.</p>'
     + '<div class="soon-actions"><a class="btn btn-gold" href="#contact" data-soon-close>Contact us</a><button type="button" class="btn btn-navy" data-soon-close>OK</button></div>'
     + '</div>';

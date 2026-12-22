@@ -1,13 +1,6 @@
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <mask id="operixCutNavy">
-      <rect x="0" y="0" width="200" height="200" fill="#fff"/>
-      <g transform="rotate(-35 100 100)">
-        <rect x="65" y="-20" width="12" height="240" fill="#000"/>
-        <rect x="93" y="-20" width="12" height="240" fill="#000"/>
-        <rect x="121" y="-20" width="12" height="240" fill="#000"/>
-      </g>
-    </mask>
-  </defs>
-  <circle cx="100" cy="100" r="58" stroke="#0d1b2a" stroke-width="24" fill="none" mask="url(#operixCutNavy)"/>
+<defs><clipPath id="cjCutTop"><rect x="0" y="0" width="200" height="100"/></clipPath>
+<mask id="cjCut"><rect width="200" height="200" fill="#fff"/><g clip-path="url(#cjCutTop)"><g transform="rotate(-35 100 100)">
+<rect x="65" y="-20" width="12" height="240"/><rect x="93" y="-20" width="12" height="240"/><rect x="121" y="-20" width="12" height="240"/></g></g></mask></defs>
+<g transform="translate(0 0)"><path d="M155.16 56.90A70 70 0 1 0 155.16 143.10L136.25 128.32A46 46 0 1 1 136.25 71.68Z" fill="#0d1b2a" mask="url(#cjCut)"/></g>
 </svg>
